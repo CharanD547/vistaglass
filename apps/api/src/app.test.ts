@@ -20,7 +20,7 @@ afterAll(async () => {
 });
 
 async function postQuote(body: unknown) {
-  const response = await fetch(`${baseUrl}/api/quotes`, {
+  const response = await fetch(`${baseUrl}/api/quote`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),

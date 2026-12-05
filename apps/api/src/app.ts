@@ -52,7 +52,7 @@ export function createApp(): express.Express {
     });
   });
 
-  app.post("/api/quotes", (req: Request, res: Response<ApiErrorBody | object>) => {
+  app.post(["/api/quote", "/api/quotes"], (req: Request, res: Response<ApiErrorBody | object>) => {
     if (!isRecord(req.body)) {
       res.status(400).json({
         error: {

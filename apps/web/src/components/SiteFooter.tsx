@@ -14,9 +14,10 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="site-footer__links">
-          <Link to="/#estate">The estate</Link>
-          <Link to="/#spaces">Spaces</Link>
+          <Link to="/estate">The estate</Link>
+          <Link to="/packages">Packages</Link>
           <Link to="/proposal">Proposal studio</Link>
+          <Link to="/tour">Plan a visit</Link>
         </div>
         <div className="site-footer__legal">
           <p>

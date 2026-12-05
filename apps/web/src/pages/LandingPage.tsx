@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowIcon } from "../components/Brand.js";
+import { Concierge } from "../components/Concierge.js";
 import { SiteFooter } from "../components/SiteFooter.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 
@@ -102,6 +103,9 @@ export function LandingPage() {
                 Begin your proposal
                 <ArrowIcon />
               </Link>
+              <a className="text-link text-link--light" href="#concierge">
+                Meet the concierge
+              </a>
               <a className="text-link text-link--light" href="#estate">
                 Explore the estate
               </a>
@@ -125,7 +129,14 @@ export function LandingPage() {
             </dl>
             <p className="concept-note">Conceptual architectural visualization · fictional estate</p>
           </div>
+
+          <a className="hero__cue" href="#concierge" aria-label="Scroll to the concierge">
+            <span>Scroll</span>
+            <i aria-hidden="true" />
+          </a>
         </section>
+
+        <Concierge />
 
         <section className="estate-intro" id="estate" aria-labelledby="estate-title">
           <div className="estate-intro__lead">
@@ -192,6 +203,42 @@ export function LandingPage() {
             ))}
           </div>
           <p className="section-note">Conceptual architectural visualization · fictional estate</p>
+        </section>
+
+        <section className="cinema" aria-labelledby="cinema-title">
+          <div className="cinema__media" aria-hidden="true">
+            <picture>
+              <source srcSet="/estate/lakeside-bungalow.avif" type="image/avif" />
+              <img
+                src="/estate/lakeside-bungalow.webp"
+                alt=""
+                loading="lazy"
+                width="1672"
+                height="941"
+              />
+            </picture>
+            <div className="cinema__grade" />
+          </div>
+          <div className="cinema__content">
+            <p className="eyebrow eyebrow--light">Dusk · the second chapter</p>
+            <h2 id="cinema-title">
+              Then the light
+              <br />
+              <em>changes the room.</em>
+            </h2>
+            <p>
+              The same glass, the same trees. After sunset the estate becomes a lantern, the lake
+              turns to ink, and the evening has somewhere to go.
+            </p>
+            <Link className="text-link text-link--light" to="/estate">
+              Walk the estate in three dimensions
+            </Link>
+          </div>
+          <div className="cinema__meta">
+            <span>36.6° N · Table Rock Lake</span>
+            <span>Golden hour → dusk</span>
+            <span>Twenty acres, one continuous view</span>
+          </div>
         </section>
 
         <section className="proposal-band" id="proposal" aria-labelledby="proposal-title">
@@ -279,9 +326,9 @@ export function LandingPage() {
         <section className="closing" aria-labelledby="closing-title">
           <div className="closing__media" aria-hidden="true">
             <picture>
-              <source srcSet="/estate/glass-chapel-evening.avif" type="image/avif" />
+              <source srcSet="/estate/glass-chapel.avif" type="image/avif" />
               <img
-                src="/estate/glass-chapel-evening.webp"
+                src="/estate/glass-chapel.webp"
                 alt=""
                 loading="lazy"
                 width="1672"

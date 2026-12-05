@@ -37,11 +37,15 @@ Then open **http://127.0.0.1:4000** — the API serves the built web app and the
 
 ## What is implemented
 
-- **Arrival experience** at `/` using the actual estate hero asset, The Glasshouse Journal typography and an editorial estate sequence.
+- **Cinematic arrival** at `/` with a slow hero dolly, film grain, scroll cue and a dusk editorial chapter built from the actual estate imagery.
+- **Guided concierge** on the arrival page: occasion → guests → service style → date, then a real server-fetched estimate and a handoff into the proposal.
+- **Estate experience** at `/estate` with the estate narrative, atmosphere facts, a dependency-free **3D spatial rotunda** (drag, arrow keys, index and prev/next controls) and overnight accommodation.
+- **Package explorer** at `/packages`: all six published packages, up to three selected side by side, a comparison table and proposal handoff.
 - **Proposal studio** at `/proposal` with six published packages, date and guest revisions, conditional add-ons, incentives, lodging units, bar arrangements, an itemised ledger, dual-bound Missouri tax, payment schedule, day-rate comparison and disclosures.
+- **Tour preparation** at `/tour`: visit format, date/window, party details and focus, then a private preparation brief with copy and `.txt` download controls. It intentionally sends nothing.
 - **Deterministic pricing** in `packages/domain`, shared by the API and frontend types. The browser never calculates prices.
 - **API boundary** with health, catalogue and quote endpoints.
-- **Smoke tests**: domain acceptance tests, API boundary tests, Playwright browser tests.
+- **Tests**: domain acceptance tests, API boundary tests, and Playwright browser tests across all routes.
 - **Screenshots** in `artifacts/`.
 
 ## Architecture
@@ -87,12 +91,12 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PRICING.md](docs/PRIC
 | --- | --- | --- |
 | `GET` | `/api/health` | Service status and active pricing version. |
 | `GET` | `/api/catalog` | Six package definitions and capacity/tax constants. |
-| `POST` | `/api/quotes` | Deterministic quote from `QuoteRequest`; structured `400` on invalid input. |
+| `POST` | `/api/quote` | Deterministic quote from `QuoteRequest`; structured `400` on invalid input. `/api/quotes` remains an alias. |
 
 Example:
 
 ```bash
-curl -X POST http://127.0.0.1:4000/api/quotes ^
+curl -X POST http://127.0.0.1:4000/api/quote ^
   -H "content-type: application/json" ^
   -d "{\"packageId\":\"momentum\",\"eventDate\":\"2027-10-16\",\"guestCount\":140}"
 ```
@@ -105,7 +109,7 @@ Latest verified run:
 
 - Domain pricing suite: **14 passing**.
 - API suite: **7 passing**.
-- Browser smoke suite: **5 passing** (Chrome, desktop 1440×960 and mobile 390×844).
+- Browser suite: **9 passing** — 7 smoke tests and 2 screenshot captures (Chrome, desktop 1440×960 and mobile 390×844), covering every route, the concierge, the 3D rotunda, package comparison, tour brief preparation and mobile overflow.
 - TypeScript typecheck: **passing**.
 - Production build: **passing**.
 
@@ -113,9 +117,27 @@ Screenshots:
 
 - `artifacts/vistaglass-arrival.png`
 - `artifacts/vistaglass-arrival-full.png`
+- `artifacts/vistaglass-arrival-mobile.png`
+- `artifacts/vistaglass-arrival-mobile-full.png`
+- `artifacts/vistaglass-cinema.png`
+- `artifacts/vistaglass-estate-full.png`
+- `artifacts/vistaglass-estate-rotunda.png`
+- `artifacts/vistaglass-estate-mobile.png`
+- `artifacts/vistaglass-packages-full.png`
+- `artifacts/vistaglass-packages-mobile.png`
+- `artifacts/vistaglass-tour-full.png`
+- `artifacts/vistaglass-tour-mobile.png`
 - `artifacts/vistaglass-proposal.png`
 - `artifacts/vistaglass-proposal-full.png`
 - `artifacts/vistaglass-proposal-mobile.png`
+
+## 3D and Blender status
+
+Blender was **not available** in this environment. `winget` identifies Blender 5.3 but the package download is refused (`403 Forbidden`), and no local `blender.exe` exists in the usual install locations or on the search path. No Blender render, video or GLB was fabricated.
+
+The delivered spatial exploration is a real-time, dependency-free **CSS 3D rotunda** (`apps/web/src/components/SpatialRotunda.tsx`). It arranges all seven supplied renders on a seven-panel cylinder with perspective, drag-to-turn physics, pointer and keyboard controls, an accessible index and a responsive flat fallback. This keeps the page fast, avoids adding a WebGL dependency, and uses only the approved imagery.
+
+If Blender becomes available, the intended upgrade is an offline render or a `.glb` export dropped into `apps/web/public/estate/` and mounted in the same section behind the existing controls; no pricing, routing or data changes are required.
 
 ## Pricing provenance and blockers
 

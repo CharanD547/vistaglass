@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type {
   PackageDefinition,
   QuoteRequest,
@@ -10,6 +10,7 @@ import { ArrowIcon } from "../components/Brand.js";
 import { SiteFooter } from "../components/SiteFooter.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 import { formatDate, formatDateShort, formatMoney, formatMoneyRange } from "../format.js";
+import { parseProposalQuery, tourHref } from "../query.js";
 
 const FLAGSHIP: QuoteRequest = {
   packageId: "momentum",
@@ -63,7 +64,18 @@ function quoteText(quote: QuoteResult): string {
   ].join("\n");
 }
 
+function offPeakDate(iso: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const source = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(source.getTime())) return null;
+  const base = new Date("2028-02-12T00:00:00Z");
+  const shift = source.getUTCDay() - base.getUTCDay();
+  base.setUTCDate(base.getUTCDate() + shift);
+  return base.toISOString().slice(0, 10);
+}
+
 export function ProposalPage() {
+  const location = useLocation();
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [form, setForm] = useState<QuoteRequest>(FLAGSHIP);
@@ -79,6 +91,11 @@ export function ProposalPage() {
   const guestMax =
     form.packageId === "micro_wedding" ? 50 : (catalog?.maxEventCapacity ?? MAX_CAPACITY);
   const formKey = JSON.stringify(form);
+
+  useEffect(() => {
+    const seed = parseProposalQuery(location.search);
+    if (seed) setForm((current) => ({ ...current, ...seed }));
+  }, [location.search]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -195,6 +212,13 @@ export function ProposalPage() {
 
   const comparisonDifference =
     quote && comparison ? quote.totalLowCents - comparison.totalLowCents : 0;
+  const offPeak =
+    quote && quote.season === "peak" && quote.dayBand !== "monday_thursday"
+      ? offPeakDate(form.eventDate)
+      : null;
+  const canPivotSeason = Boolean(
+    offPeak && (capabilities?.dayRates || form.packageId === "three_day_signature"),
+  );
 
   return (
     <>
@@ -490,6 +514,92 @@ export function ProposalPage() {
                     </div>
                   </div>
 
+                  <div className="savings-bar" aria-label="Ways to shape the estimate">
+                    <div className="savings-bar__head">
+                      <span>Shape the estimate</span>
+                      <small>Published pivots, applied live</small>
+                    </div>
+                    <div className="savings-bar__actions">
+                      {comparison && comparisonDifference !== 0 && (
+                        <button
+                          type="button"
+                          className="savings-chip"
+                          onClick={() => update("eventDate", comparison.eventDate)}
+                        >
+                          <span>{comparison.dayOfWeek}</span>
+                          <strong>
+                            {comparisonDifference > 0 ? "−" : "+"}
+                            {formatMoney(Math.abs(comparisonDifference))}
+                          </strong>
+                          <small>{formatDateShort(comparison.eventDate)}</small>
+                        </button>
+                      )}
+                      {canPivotSeason && offPeak && (
+                        <button
+                          type="button"
+                          className="savings-chip"
+                          onClick={() => update("eventDate", offPeak)}
+                        >
+                          <span>Off-peak</span>
+                          <strong>Try a winter date</strong>
+                          <small>{formatDateShort(offPeak)}</small>
+                        </button>
+                      )}
+                      {capabilities?.incentives && (
+                        <button
+                          type="button"
+                          className={`savings-chip ${form.tourIncentive ? "savings-chip--active" : ""}`}
+                          aria-pressed={Boolean(form.tourIncentive)}
+                          onClick={() => update("tourIncentive", !form.tourIncentive)}
+                        >
+                          <span>24-hour tour</span>
+                          <strong>−$500</strong>
+                          <small>{form.tourIncentive ? "Applied" : "Apply"}</small>
+                        </button>
+                      )}
+                      {capabilities?.incentives && (
+                        <button
+                          type="button"
+                          className={`savings-chip ${
+                            form.payInFullCheck ? "savings-chip--active" : ""
+                          }`}
+                          aria-pressed={Boolean(form.payInFullCheck)}
+                          onClick={() => update("payInFullCheck", !form.payInFullCheck)}
+                        >
+                          <span>Pay in full</span>
+                          <strong>−$500</strong>
+                          <small>{form.payInFullCheck ? "Applied" : "By check"}</small>
+                        </button>
+                      )}
+                      {capabilities?.bonusDay && (
+                        <button
+                          type="button"
+                          className={`savings-chip ${form.bonusDay ? "savings-chip--active" : ""}`}
+                          aria-pressed={Boolean(form.bonusDay)}
+                          onClick={() => update("bonusDay", !form.bonusDay)}
+                        >
+                          <span>Bonus Day</span>
+                          <strong>+$3,356</strong>
+                          <small>{form.bonusDay ? "Added" : "Add"}</small>
+                        </button>
+                      )}
+                      {capabilities?.mocktailUpgrade && (
+                        <button
+                          type="button"
+                          className={`savings-chip ${
+                            form.mocktailUpgrade ? "savings-chip--active" : ""
+                          }`}
+                          aria-pressed={Boolean(form.mocktailUpgrade)}
+                          onClick={() => update("mocktailUpgrade", !form.mocktailUpgrade)}
+                        >
+                          <span>Mocktails</span>
+                          <strong>+$20 / guest</strong>
+                          <small>{form.mocktailUpgrade ? "Added" : "Level up"}</small>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
                   {quote.disclosures.filter((item) => item.severity === "attention").length > 0 && (
                     <div className="notice">
                       {quote.disclosures
@@ -628,11 +738,28 @@ export function ProposalPage() {
                 <p className="eyebrow">The next step</p>
                 <h2>A private tour, when the estimate feels right.</h2>
               </div>
-              <p>
-                Tour requests, live availability and booking consent are intentionally not connected
-                in this foundation build. The proposal above is ready to hand to that workflow
-                without recalculating a single figure.
-              </p>
+              <div className="handoff__body">
+                <p>
+                  Prepare the questions and the visit brief now. Live availability, tour confirmation
+                  and booking consent remain with the estate — the proposal above is ready to carry
+                  into that conversation without recalculating a figure.
+                </p>
+                <div className="handoff__actions">
+                  <Link
+                    className="button button--dark"
+                    to={tourHref(form.packageId, {
+                      date: form.eventDate,
+                      guests: form.guestCount,
+                    })}
+                  >
+                    Prepare a private visit
+                    <ArrowIcon />
+                  </Link>
+                  <Link className="text-link" to="/packages">
+                    Compare all six packages
+                  </Link>
+                </div>
+              </div>
             </div>
           </section>
         </div>

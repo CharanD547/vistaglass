@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { EstatePage } from "./pages/EstatePage.js";
 import { LandingPage } from "./pages/LandingPage.js";
+import { PackagesPage } from "./pages/PackagesPage.js";
 import { ProposalPage } from "./pages/ProposalPage.js";
+import { TourPage } from "./pages/TourPage.js";
 
 function ScrollManager() {
   const location = useLocation();
@@ -29,7 +32,10 @@ export function App() {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/estate" element={<EstatePage />} />
+        <Route path="/packages" element={<PackagesPage />} />
         <Route path="/proposal" element={<ProposalPage />} />
+        <Route path="/tour" element={<TourPage />} />
         <Route path="*" element={<LandingPage />} />
       </Routes>
     </>

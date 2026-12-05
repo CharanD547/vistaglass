@@ -24,10 +24,10 @@ async function loadEveryImage(page: import("@playwright/test").Page) {
   await page.waitForTimeout(350);
 }
 
-test("capture the arrival and proposal surfaces", async ({ page }) => {
+test("capture the arrival, estate, packages and proposal surfaces", async ({ page }) => {
   await mkdir(artifacts, { recursive: true });
-
   await page.emulateMedia({ reducedMotion: "reduce" });
+
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -38,6 +38,43 @@ test("capture the arrival and proposal surfaces", async ({ page }) => {
     fullPage: true,
   });
 
+  await page.locator(".cinema").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.locator(".cinema").screenshot({
+    path: path.join(artifacts, "vistaglass-cinema.png"),
+  });
+
+  await page.goto("/estate");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Twenty acres");
+  await loadEveryImage(page);
+  await page.locator(".spatial-section").scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: /next space/i }).click();
+  await page.waitForTimeout(500);
+  await page.locator(".spatial-section").screenshot({
+    path: path.join(artifacts, "vistaglass-estate-rotunda.png"),
+  });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(artifacts, "vistaglass-estate-full.png"),
+    fullPage: true,
+  });
+
+  await page.goto("/packages");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("The right package");
+  await loadEveryImage(page);
+  await page.screenshot({
+    path: path.join(artifacts, "vistaglass-packages-full.png"),
+    fullPage: true,
+  });
+
+  await page.goto("/tour");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Prepare for the visit");
+  await page.screenshot({
+    path: path.join(artifacts, "vistaglass-tour-full.png"),
+    fullPage: true,
+  });
+
   await page.goto("/proposal");
   await expect(page.getByTestId("proposal-total")).toContainText("$34,365.20");
   await page.screenshot({ path: path.join(artifacts, "vistaglass-proposal.png") });
@@ -45,8 +82,37 @@ test("capture the arrival and proposal surfaces", async ({ page }) => {
     path: path.join(artifacts, "vistaglass-proposal-full.png"),
     fullPage: true,
   });
+});
 
+test("capture the mobile arrival, estate and proposal surfaces", async ({ page }) => {
+  await mkdir(artifacts, { recursive: true });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.screenshot({ path: path.join(artifacts, "vistaglass-arrival-mobile.png") });
+  await loadEveryImage(page);
+  await page.screenshot({
+    path: path.join(artifacts, "vistaglass-arrival-mobile-full.png"),
+    fullPage: true,
+  });
+
+  await page.goto("/estate");
+  await loadEveryImage(page);
+  await page.locator(".rotor-stage").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.locator(".rotunda").screenshot({
+    path: path.join(artifacts, "vistaglass-estate-mobile.png"),
+  });
+
+  await page.goto("/packages");
+  await loadEveryImage(page);
+  await page.screenshot({ path: path.join(artifacts, "vistaglass-packages-mobile.png") });
+
+  await page.goto("/tour");
+  await page.screenshot({ path: path.join(artifacts, "vistaglass-tour-mobile.png") });
+
   await page.goto("/proposal");
   await expect(page.getByTestId("proposal-total")).toContainText("$34,365.20");
   await page.screenshot({ path: path.join(artifacts, "vistaglass-proposal-mobile.png") });

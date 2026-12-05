@@ -52,7 +52,7 @@ export async function fetchQuote(
   request: QuoteRequest,
   signal?: AbortSignal,
 ): Promise<QuoteResult> {
-  const response = await fetch("/api/quotes", {
+  const response = await fetch("/api/quote", {
     method: "POST",
     headers: {
       accept: "application/json",

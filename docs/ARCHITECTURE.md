@@ -45,7 +45,7 @@ The web app imports **types only** from `@vistaglass/domain`. It does not import
 | --- | --- | --- |
 | `GET` | `/api/health` | Status and active pricing version. |
 | `GET` | `/api/catalog` | Six package definitions, capacity and tax constants. |
-| `POST` | `/api/quotes` | Validates a `QuoteRequest`, returns `{ quote }`, or a structured `400`. |
+| `POST` | `/api/quote` | Validates a `QuoteRequest`, returns `{ quote }`, or a structured `400`. `/api/quotes` is an alias. |
 | `*` | `/api/*` | JSON `404`. |
 | `GET` | non-API routes | Serves `apps/web/dist` when it exists, with SPA fallback. |
 
@@ -65,11 +65,20 @@ The server listens on `127.0.0.1:4000`. Vite proxies `/api` from `127.0.0.1:5173
 
 ## Frontend
 
-- `/` is the arrival experience: actual estate hero, editorial estate narrative, six actual spaces, proposal invitation, practical terms and closing image.
-- `/proposal` is the proposal studio: package, date, guest count, conditional add-ons and incentives on the left; server-fetched itemised quote, dual-bound tax, day-rate comparison and payment schedule on the right.
-- The form debounces requests by 140 ms and aborts stale requests. A failed revision preserves the form and surfaces the API message.
+- `/` is the cinematic arrival and concierge: hero dolly, film grain, scroll cue, dusk editorial chapter, a guided concierge that calls the API for a real estimate, editorial estate narrative, six actual spaces, proposal invitation, practical terms and closing image.
+- `/estate` is the estate experience: identity narrative, atmosphere facts, the 3D spatial rotunda and overnight accommodation.
+- `/packages` is the package explorer: six published packages, up to three selected for a side-by-side comparison, and proposal handoff.
+- `/proposal` is the proposal studio: package, date, guest count, conditional add-ons and incentives on the left; server-fetched itemised quote, dual-bound tax, day-rate comparison, payment schedule and a tour handoff on the right.
+- `/tour` is tour preparation: format, date, window, party and focus, then a locally generated preparation brief with copy and `.txt` download. Nothing is transmitted.
+- The proposal form and concierge debounce requests and abort stale ones. A failed revision preserves inputs and surfaces the API message.
 - Responsive layouts cover desktop, tablet and 390 px mobile. Mobile keeps a fixed estimate summary that scrolls to the ledger.
-- Accessibility: skip link, semantic landmarks, labelled controls, visible focus, `aria-live` quote updates, reduced-motion support.
+- Accessibility: skip link, semantic landmarks, labelled controls, visible focus, `aria-live` quote updates, keyboard-operable 3D rotunda and reduced-motion support.
+
+### 3D spatial exploration
+
+`apps/web/src/components/SpatialRotunda.tsx` is a dependency-free CSS 3D carousel. Seven panels are positioned on a cylinder with `perspective`, `preserve-3d`, `rotateY` and `translateZ`; the active panel faces the camera while neighbours recede. It supports pointer drag with snapping, `ArrowLeft`/`ArrowRight`/`Home`/`End`, previous/next buttons and an index. `prefers-reduced-motion` disables transitions globally. No WebGL or new package is required.
+
+Blender was unavailable in this environment, so no Blender-rendered asset was produced; the rotunda uses the seven approved estate renders. See the README for the failure detail and the upgrade path.
 
 ## Assets
 
@@ -81,8 +90,8 @@ Original production assets live under `Production/Assets` and are never modified
 | --- | --- | --- |
 | Domain | Vitest | PRD TC-01–TC-08 plus capacity, date-window, weekday-rate, lodging-unit and nonbinding-estimate guardrails. |
 | API | Vitest | Health, catalogue, flagship quote, validation failures, 404 JSON, boundary contract. |
-| Browser | Playwright (installed Chrome) | Hero and navigation, live recalc, Friday pivot, API boundary, mobile overflow. |
-| Visual evidence | Playwright | Desktop, full-page and mobile screenshots in `artifacts/`. |
+| Browser | Playwright (installed Chrome) | Hero and navigation, live recalc, Friday pivot, API boundary, 3D rotunda controls, package comparison, tour brief, mobile overflow on every route. |
+| Visual evidence | Playwright | Desktop, full-page and mobile screenshots of every surface in `artifacts/`. |
 
 ## Deliberate exclusions
 
