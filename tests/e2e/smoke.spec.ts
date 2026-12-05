@@ -72,7 +72,7 @@ test.describe("Vistaglass arrival experience", () => {
 
   test("compares packages and prepares a tour brief", async ({ page }) => {
     await page.goto("/packages");
-    await expect(page.locator(".package-card")).toHaveCount(6);
+    await expect(page.locator(".pk-band[aria-labelledby]")).toHaveCount(6);
     await page.getByRole("checkbox", { name: /add to compare/i }).first().click();
     await expect(page.locator(".compare-table")).toBeVisible();
 

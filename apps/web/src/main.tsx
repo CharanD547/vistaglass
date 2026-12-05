@@ -6,6 +6,7 @@ import "./styles.css";
 import "./pages.css";
 import "./intro.css";
 import "./proposal-day.css";
+import "./packages-day.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
