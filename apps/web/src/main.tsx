@@ -5,6 +5,7 @@ import { App } from "./App.js";
 import "./styles.css";
 import "./pages.css";
 import "./intro.css";
+import "./proposal-day.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
