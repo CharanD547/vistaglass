@@ -1,0 +1,30 @@
+{
+  "name": "vistaglass-lakeside-estates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vistaglass Lakeside Estates — The Glasshouse Journal wedding proposal experience.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "node scripts/sync-assets.mjs",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm run dev -w @vistaglass/api\" \"npm run dev -w @vistaglass/web\"",
+    "prebuild": "node scripts/sync-assets.mjs",
+    "build": "npm run build -w @vistaglass/api && npm run build -w @vistaglass/web",
+    "start": "npm run start -w @vistaglass/api",
+    "typecheck": "npm run typecheck -w @vistaglass/domain && npm run typecheck -w @vistaglass/api && npm run typecheck -w @vistaglass/web",
+    "test": "npm run test -w @vistaglass/domain && npm run test -w @vistaglass/api",
+    "test:e2e": "playwright test",
+    "test:all": "npm run test && npm run test:e2e",
+    "sync:assets": "node scripts/sync-assets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "concurrently": "10.1.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

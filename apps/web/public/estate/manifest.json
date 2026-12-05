@@ -1,0 +1,130 @@
+{
+  "assets": [
+    {
+      "filename": "estate-hero.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Premium architectural hero composition for Vistaglass Lakeside Estates: a luxurious lakeside estate wedding venue with modern glass architecture, warm sunlight, sweeping driveway, elegant entrance, high\u2011end editorial photography style, concept visualization, wide aspect ratio, rich materials, subtle water reflection, premium wedding venue aesthetic",
+        "request_id": "920dbb25-bb6c-456c-b8ce-383a3d220594"
+      },
+      "variants": {
+        "webp": "estate-hero.webp",
+        "avif": "estate-hero.avif"
+      },
+      "alt_text": "Lakeside estate hero composition, modern glass architecture, warm sunlight, driveway, entrance",
+      "ui_placement": "hero background (desktop)"
+    },
+    {
+      "filename": "glass-chapel.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Glass chapel interior visualization for Vistaglass Lakeside Estates: serene interior with floor\u2011to\u2011ceiling glass walls, subtle ambient lighting, minimalist wooden pews, elegant chandelier, soft focus on stained glass details, concept visualization, high\u2011end wedding venue aesthetic",
+        "request_id": "9578e232-5050-48dd-ad32-03a7b66932fb"
+      },
+      "variants": {
+        "webp": "glass-chapel.webp",
+        "avif": "glass-chapel.avif"
+      },
+      "alt_text": "Glass chapel interior, floor\u2011to\u2011ceiling glass walls, warm ambient lighting, wooden pews, chandelier",
+      "ui_placement": "proposal studio interior view"
+    },
+    {
+      "filename": "lakeside-reception.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Lakeside reception hall for Vistaglass Lakeside Estates: elegant ballroom by the water, long wooden tables with crystal glassware, large windows overlooking lake, soft golden\u2011hour lighting, dancing area with subtle uplighting, high\u2011end wedding magazine spread style, concept visualization",
+        "request_id": "68ab38a9-031d-4a27-926c-8157f1eb9996"
+      },
+      "variants": {
+        "webp": "lakeside-reception.webp",
+        "avif": "lakeside-reception.avif"
+      },
+      "alt_text": "Lakeside reception hall, wooden tables, crystal glassware, lake windows, golden hour lighting",
+      "ui_placement": "package comparison page"
+    },
+    {
+      "filename": "woodland-treehouse.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Elevated woodland treehouse for Vistaglass Lakeside Estates, modern glass and wood construction, perched among pine trees, lake view in distance, warm daylight, consistent with The Glasshouse Journal style, concept visualization",
+        "request_id": "563f3db3-4c20-4464-af53-024d23063f81"
+      },
+      "variants": {
+        "webp": "woodland-treehouse.webp",
+        "avif": "woodland-treehouse.avif"
+      },
+      "alt_text": "Woodland treehouse perched among pines, lake view, modern glass\u2011wood construction",
+      "ui_placement": "lodging gallery"
+    },
+    {
+      "filename": "lakeside-bungalow.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Lakeside accommodation bungalow for Vistaglass Lakeside Estates, low\u2011profile modern cabin with glass walls overlooking the lake, deck with Adirondack chairs, natural stone foundation, dusk lighting, consistent with The Glasshouse Journal aesthetic, concept visualization",
+        "request_id": "86036251-7973-4471-863d-8b33b45333c6"
+      },
+      "variants": {
+        "webp": "lakeside-bungalow.webp",
+        "avif": "lakeside-bungalow.avif"
+      },
+      "alt_text": "Lakeside bungalow with glass walls, lake deck, stone foundation, dusk lighting",
+      "ui_placement": "accommodation section"
+    },
+    {
+      "filename": "wedding-table.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Close-up editorial composition of wedding table setting for Vistaglass Lakeside Estates, long wooden table, crystal glassware, linen napkins, silver cutlery, centerpiece of white roses and glass votive, soft golden hour light from large window overlooking lake, shallow depth of field, high\u2011end wedding magazine style, concept visualization",
+        "request_id": "a28de98b-ec6e-4110-a3ae-bf4117aff69c"
+      },
+      "variants": {
+        "webp": "wedding-table.webp",
+        "avif": "wedding-table.avif"
+      },
+      "alt_text": "Wedding table setting with wooden table, crystal glassware, linen napkins, silver cutlery, rose centerpiece",
+      "ui_placement": "live proposal ledger"
+    },
+    {
+      "filename": "glass-chapel-evening.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "generation": {
+        "provider": "openai-codex",
+        "model": "gpt-image-2-medium",
+        "prompt": "Evening exterior of glass chapel for Vistaglass Lakeside Estates, illuminated by warm uplighting, glass walls reflecting twilight sky, subtle lanterns, tranquil lake reflection, starry sky backdrop, concept visualization, consistent with The Glasshouse Journal visual language",
+        "request_id": "3d6cf936-823d-4be6-b062-6a3aafdcacd0"
+      },
+      "variants": {
+        "webp": "glass-chapel-evening.webp",
+        "avif": "glass-chapel-evening.avif"
+      },
+      "alt_text": "Glass chapel at evening with uplighting, twilight sky, lake reflection, lanterns, starry sky",
+      "ui_placement": "evening exterior showcase"
+    }
+  ]
+}
