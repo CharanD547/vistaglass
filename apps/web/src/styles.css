@@ -4,7 +4,7 @@
   --surface: #ffffff;
   --ink: #1a2421;
   --ink-soft: #4c5753;
-  --ink-muted: #737b77;
+  --ink-muted: #5f6763;
   --line: #e5e2dc;
   --line-dark: rgba(250, 250, 248, 0.22);
   --champagne: #c88a4b;
@@ -118,7 +118,7 @@ button {
   display: block;
   margin-bottom: 22px;
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
   line-height: 1.4;
@@ -136,7 +136,7 @@ button {
   gap: 14px;
   border: 1px solid transparent;
   padding: 16px 22px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -206,7 +206,7 @@ button {
   background: transparent;
   padding: 0 0 3px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -287,7 +287,7 @@ button {
 
 .brand-sub {
   margin-top: 5px;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -298,7 +298,7 @@ button {
   display: flex;
   align-items: center;
   gap: 30px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -443,7 +443,7 @@ button {
 .hero__facts dt {
   margin-bottom: 5px;
   color: rgba(255, 255, 255, 0.58);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -456,7 +456,7 @@ button {
 
 .concept-note {
   color: rgba(255, 255, 255, 0.56);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1.6;
@@ -516,7 +516,7 @@ button {
   gap: 14px;
   margin-top: 36px;
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -641,7 +641,7 @@ button {
 .section-note {
   margin-top: 46px;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -717,7 +717,7 @@ button {
   bottom: 24px;
   z-index: 1;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -870,7 +870,7 @@ button {
 
 .footer-place {
   margin-top: 5px;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -880,7 +880,7 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -890,7 +890,7 @@ button {
 }
 
 .site-footer__legal {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -930,7 +930,7 @@ button {
   display: inline-block;
   margin-top: 20px;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -982,7 +982,7 @@ button {
   margin-bottom: 12px;
   padding: 0;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1050,7 +1050,7 @@ button {
   overflow: hidden;
   margin-top: 3px;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.02em;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -1108,7 +1108,7 @@ button {
 .field > span,
 .range-field__label > span {
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1166,7 +1166,7 @@ button {
   display: flex;
   justify-content: space-between;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -1198,7 +1198,7 @@ button {
 
 .toggle__copy em {
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
   white-space: nowrap;
 }
@@ -1219,7 +1219,7 @@ button {
   position: relative;
   padding-left: 12px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1239,7 +1239,7 @@ button {
   padding-top: 10px;
   border-top: 1px solid var(--line);
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* Proposal sheet */
@@ -1279,7 +1279,7 @@ button {
 .quote-sheet__date {
   margin-top: 8px;
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -1296,7 +1296,7 @@ button {
   border: 1px solid var(--line);
   padding: 5px 8px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1336,7 +1336,7 @@ button {
 
 .quote-meta span {
   color: var(--ink-muted);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1357,7 +1357,7 @@ button {
 
 .notice p {
   color: #5d503f;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1443,7 +1443,7 @@ button {
   max-width: 420px;
   margin-top: 4px;
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -1487,7 +1487,7 @@ button {
 
 .quote-total span:first-child {
   color: rgba(250, 250, 248, 0.58);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1505,7 +1505,7 @@ button {
 .quote-total small {
   margin-top: 9px;
   color: rgba(250, 250, 248, 0.58);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .quote-total__seal {
@@ -1551,14 +1551,14 @@ button {
 
 .saving {
   color: var(--forest);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
 .premium {
   color: var(--error);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -1584,7 +1584,7 @@ button {
 
 .payment__head span {
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-align: right;
   text-transform: uppercase;
@@ -1635,7 +1635,7 @@ button {
 .timeline__label small {
   margin-top: 2px;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1651,7 +1651,7 @@ button {
 .payment__empty {
   margin-top: 12px;
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -1664,7 +1664,7 @@ button {
 .terms summary {
   color: var(--ink-soft);
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1681,7 +1681,7 @@ button {
   position: relative;
   padding-left: 12px;
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -1699,7 +1699,7 @@ button {
 .terms__version {
   margin-top: 12px;
   color: var(--ink-muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1900,7 +1900,7 @@ button {
 
   .mobile-summary span {
     color: var(--ink-muted);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1942,12 +1942,12 @@ button {
   }
 
   .brand-sub {
-    font-size: 7px;
+    font-size: 12px;
   }
 
   .nav-cta {
     padding: 10px 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .nav-cta svg {
@@ -2134,7 +2134,7 @@ button {
   }
 
   .hero__facts dt {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .hero__facts dd {
@@ -2147,7 +2147,7 @@ button {
 
   .mobile-summary .button {
     padding: 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -2166,5 +2166,69 @@ button {
 
   .space-card:hover .space-card__image img {
     transform: none;
+  }
+}
+
+/* Legibility and target-size pass (DevOS polish: typography, details) */
+
+@media (min-width: 981px) {
+  .site-nav > a:not(.nav-cta) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.text-button {
+  min-height: 32px;
+  padding-top: 8px;
+}
+
+
+/* Prices are information, not decoration: never truncate them. */
+.package-option__price {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+/* Keep compound package names (e.g. "All-Inclusive") intact when they wrap. */
+.quote-sheet__head h2 {
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+/* Touch targets (DevOS details pass) */
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.compare-toggle {
+  min-height: 44px;
+}
+
+.compare-toggle input {
+  width: 18px;
+  height: 18px;
+}
+
+/* Gold eyebrow fails contrast on the dark closing band; champagne passes. */
+.packages-closing .eyebrow {
+  color: var(--champagne);
+}
+
+.site-footer__links {
+  gap: 0;
+}
+
+/* Concierge: the panel is short at the first question and grows as it asks more.
+   Keep it in view beside the taller editorial column instead of leaving a void below it. */
+@media (min-width: 1081px) {
+  .concierge {
+    position: sticky;
+    top: 112px;
+    align-self: start;
   }
 }

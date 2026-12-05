@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowIcon } from "../components/Brand.js";
 import { Concierge } from "../components/Concierge.js";
+import { IntroFilm, motionAllowed, shouldPlayIntro } from "../components/IntroFilm.js";
 import { SiteFooter } from "../components/SiteFooter.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 
@@ -68,8 +70,17 @@ const spaces = [
 ];
 
 export function LandingPage() {
+  const [intro, setIntro] = useState(shouldPlayIntro);
+  const [takes, setTakes] = useState(0);
+
+  const endIntro = () => {
+    setIntro(false);
+    setTakes((n) => n + 1);
+  };
+
   return (
     <>
+      {intro && <IntroFilm onDone={endIntro} />}
       <SiteHeader overlay />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
@@ -87,7 +98,7 @@ export function LandingPage() {
             <div className="hero__shade" />
           </div>
 
-          <div className="hero__content">
+          <div className="hero__content" key={takes}>
             <p className="eyebrow eyebrow--light">The Glasshouse Journal · Table Rock Lake</p>
             <h1 id="hero-title">
               A lakeside estate,
@@ -127,7 +138,14 @@ export function LandingPage() {
                 <dd>15 village residences</dd>
               </div>
             </dl>
-            <p className="concept-note">Conceptual architectural visualization · fictional estate</p>
+            <div className="hero__foot-end">
+              {motionAllowed() && (
+                <button type="button" className="replay-intro" onClick={() => setIntro(true)}>
+                  Replay intro <span aria-hidden="true">↺</span>
+                </button>
+              )}
+              <p className="concept-note">Conceptual architectural visualization · fictional estate</p>
+            </div>
           </div>
 
           <a className="hero__cue" href="#concierge" aria-label="Scroll to the concierge">
